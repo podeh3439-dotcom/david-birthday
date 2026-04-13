@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aura @19 👑</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: black;
+  color: white;
+}
+
+/* INTRO */
+#intro {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+button {
+  padding: 12px 20px;
+  margin-top: 20px;
+  background: gold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* TIMELINE */
+.timeline {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.timeline-item:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.timeline img,
+.timeline video {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.timeline img:hover,
+.timeline video:hover {
+  transform: scale(1.05);
+}
+
+/* MODAL */
+#modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  justify-content: center;
+  align-items: center;
+}
+
+#modal img,
+#modal video {
+  max-width: 90%;
+  max-height: 90%;
+}
+
+/* MESSAGE */
+.message {
+  padding: 40px;
+  text-align: center;
+  max-width: 600px;
+  margin: auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>Aura is 👑 @19, happy birthday✨</h1>
+  <button onclick="start()">Enter →</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" src="music.mp3"></audio>
+
+<!-- MAIN -->
+<div id="main" style="display:none;">
+
+<button onclick="playMusic()">Play Music 🎶</button>
+
+<h2 style="text-align:center;">Memories Through Time 📸</h2>
+
+<div class="timeline">
+
+<!-- PHOTOS -->
+<div class="timeline-item">
+  <img src="pic1.jpg" onclick="openImage(this.src)">
+  <p>My cutie patootie🥺</p>
+</div>
+
+<!-- VIDEO -->
+<div class="timeline-item">
+  <video src="vid1.mp4" onclick="openVideo(this.src)"></video>
+  <p>One of your best videos fr </p>
+</div>
+
+<!-- Repeat pattern -->
+
+<div class="timeline-item">
+  <img src="pic2.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="timeline-item">
+  <img src="pic11.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="timeline-item">
+  <img src="pic3.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="timeline-item">
+  <img src="pic4.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="timeline-item">
+  <video src="vid3.mp4" onclick="openVideo(this.src)"></video>
+</div>
+
+<div class="timeline-item">
+  <img src="pic5.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="timeline-item">
+  <img src="pic6.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="timeline-item">
+  <video src="vid4.mp4" onclick="openVideo(this.src)"></video>
+</div>
+
+<div class="timeline-item">
+  <img src="pic7.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="timeline-item">
+  <img src="pic8.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="timeline-item">
+  <img src="pic9.jpg" onclick="openImage(this.src)">
+</div>
+
+<div class="timeline-item">
+  <img src="pic10.jpg" onclick="openImage(this.src)">
+</div>
+
+</div>
+
+<!-- MESSAGE -->
+<div class="message">
+  <h2>For You 💌</h2>
+  <p>
+    19 years of being amazing, and still counting.
+    Every memory here is just a glimpse of how special you are.
+    <br>
+    You're a great friend, a pain in my ass sometimes (Perfection said this btw) but I love you nevertheless
+  </br>
+    You bring so much light, laughter, and warmth into every space you step into.
+    <br>
+    I can't wait to see you as a succesful lawyer, I know you'll be the best!!!
+</br>
+
+    
+    I’m so grateful for you. signed, Havilah and Perfection xx.
+    <br>
+    lastly, today is a good day to admit Perfection is your favorite sister 🙂‍↔️🙂‍↔️
+</br>
+    Happy Birthday ❤️
+  </p>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" onclick="closeModal()"></div>
+
+<script>
+function start() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("main").style.display = "block";
+}
+
+function playMusic() {
+  document.getElementById("music").play();
+}
+
+function openImage(src) {
+  const modal = document.getElementById("modal");
+  modal.style.display = "flex";
+  modal.innerHTML = `<img src="${src}">`;
+}
+
+function openVideo(src) {
+  const modal = document.getElementById("modal");
+  modal.style.display = "flex";
+  modal.innerHTML = `<video src="${src}" controls autoplay></video>`;
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
